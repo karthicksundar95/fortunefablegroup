@@ -2,7 +2,7 @@
 
 ## Outcome
 
-A dependency-free luxury-editorial redesign for The Fortune Fable Company using
+A dependency-free luxury-editorial redesign for Fortune Fable Group using
 the verified content from the previous project.
 
 ## Verified journeys

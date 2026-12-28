@@ -1,0 +1,5 @@
+const {chromium}=require('/Users/karthicksundar/Documents/learnings/website-factory/websites/AField/node_modules/playwright');const fs=require('fs');
+const [,,o,qs]=process.argv,q=new URLSearchParams(qs);setTimeout(()=>{console.log(o,'HARD TIMEOUT');process.exit(2)},50000);
+(async()=>{const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+q.get('w'),height:+q.get('h')}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,300)));
+await p.route('http://render.test/**',r=>{const u=new URL(r.request().url()).pathname;const f=u==='/'?'r.html':u.slice(1);fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('js')?'text/javascript':'text/html'}):r.fulfill({status:404,body:''})});
+await p.goto('http://render.test/?'+qs);await p.waitForFunction('window.done',null,{timeout:35000});await p.screenshot({path:o});process.exit(0)})().catch(e=>{console.log(o,e.message.split('\n')[0]);process.exit(1)})

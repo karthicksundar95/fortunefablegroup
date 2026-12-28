@@ -1,8 +1,8 @@
-# The Fortune Fable Company journey
+# Fortune Fable Group journey
 
 ```mermaid
 flowchart TD
-    G["Redesign The Fortune Fable Company<br/>complete"]
+    G["Redesign Fortune Fable Group<br/>complete"]
     G --> D["Discovery<br/>complete"]
     D --> C1["Prior website supplied as content source<br/>complete"]
     D --> C2["Fast plugin comparison requested<br/>complete"]
@@ -31,7 +31,7 @@ flowchart TD
 | Art direction | Replaced fashion imagery with group-relevant visual themes | User identified mismatch with company intent | Architecture, workspace and community imagery now correspond to sections | New local assets + screenshot review | complete |
 | Motion | Added restrained one-time section reveals | User requested page/section transitions | Premium pacing without scroll hijacking or external libraries | `script.js`, `styles.css` | complete |
 | Scroll experience | Added scroll-tied hero recession, principle track and pinned foundation reveal | User correctly identified entrance-only motion as insufficient | Observable scroll narrative with verified progress states | Playwright computed-style and pin checks | complete |
-| Signature interaction | Replaced static business grid with One Parent, Many Worlds constellation | User asked for a standout full-capability experience | Five keyboard-accessible worlds around one live TFFC network, including Kota Jewels in Commerce | Click-state and canvas-pixel checks | complete |
+| Signature interaction | Replaced static business grid with One Parent, Many Worlds constellation | User asked for a standout full-capability experience | Five keyboard-accessible worlds around one live Fortune Fable Group network, including Kota Jewels in Commerce | Click-state and canvas-pixel checks | complete |
 | Ready-source redesign | Applied 21st discovery, Taste direction, Astryx CSS-native motion and Vercel view-transition guidance | User asked to use ready items rather than only process tooling | Image lens, deep-linked worlds, native transitions and color-state continuity | Playwright state, motion and mobile checks | complete |
 | Grounding evidence | Expanded grounding from process-only sources to direct design sources | User wanted source-to-component attribution | Overlay now explains 6 direct source contributions across 5 components | `grounding-map.json` + grounded browser preview | complete |
 | Critique repair | Removed duplicate identity and orphaned hero fragments | User identified evident first-viewport failures | Clear hierarchy and single action | Before/after browser screenshot | complete |

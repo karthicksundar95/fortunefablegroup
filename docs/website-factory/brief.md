@@ -2,12 +2,12 @@
 
 ## Business goal
 
-Redesign The Fortune Fable Company with the previous website's verified parent
+Redesign Fortune Fable Group with the previous website's verified parent
 company and business content inside a premium editorial visual direction.
 
 ## Verified content source
 
-The group description, five business streams, outbound links, foundation
+The group description, seven business streams, outbound links, foundation
 message and contact email were migrated from
 `/Users/karthicksundar/Documents/Personal/Projects/The Fortune Fable Company`.
 The Commerce stream now includes Kota Jewels, using the repository's existing
@@ -21,8 +21,8 @@ community stakeholders across the group's businesses.
 
 ## Primary journey
 
-1. Understand The Fortune Fable Company as the parent group.
-2. Scan the five business streams and visit an operating company.
+1. Understand Fortune Fable Group as the parent group.
+2. Scan the seven business streams and visit an operating company.
 3. Understand the foundation commitment.
 4. Begin a partnership, career or press conversation.
 

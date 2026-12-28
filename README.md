@@ -1,4 +1,4 @@
-# The Fortune Fable Company — quick concept
+# Fortune Fable Group — quick concept
 
 Dependency-free responsive website concept demonstrating the Website Craft
 Plugin workflow.

@@ -1,0 +1,20 @@
+<body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script><script type="module">
+import * as T from 'three';import {mergeVertices,toCreasedNormals} from '/three/bgu.js';
+const q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h'),metal='#'+q.get('m'),wall='#'+q.get('g'),front=q.get('v')==='f';
+const pts=(k,n)=>{const s=100*k,P=[],arc=(cx,cy,r,a,b,n)=>{for(let i=0;i<n;i++){const t=(a+(b-a)*i/n)*Math.PI/180;P.push(new T.Vector2(cx+r*Math.cos(t),-(cy+r*Math.sin(t))))}};
+arc(-100*k,0,200*k,0,70,n);const c=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)],p=[-100*k+200*k*c(70)[0],200*k*c(70)[1]],e=[s*c(140)[0],s*c(140)[1]],r=170*k;
+const mx=(p[0]+e[0])/2,my=(p[1]+e[1])/2,dx=e[0]-p[0],dy=e[1]-p[1],d=Math.hypot(dx,dy),h=Math.sqrt(r*r-d*d/4);let C=[mx+dy/d*h,my-dx/d*h];if(C[0]>mx)C=[mx-dy/d*h,my+dx/d*h];
+let a0=Math.atan2(p[1]-C[1],p[0]-C[0])*180/Math.PI,a1=Math.atan2(e[1]-C[1],e[0]-C[0])*180/Math.PI;arc(C[0],C[1],r,a0,a1,n);arc(0,0,s,140,360,n*2);
+const t=new T.Vector2(p[0],-p[1]),cut=k<1?5:11,i0=P.findIndex(v=>v.distanceTo(t)<cut);let i1=i0;while(P[i1].distanceTo(t)<cut)i1++;const a=P[i0-1],b=P[i1],br=[];for(let j=1;j<14;j++){const u=j/14;br.push(new T.Vector2((1-u)**2*a.x+2*u*(1-u)*t.x+u*u*b.x,(1-u)**2*a.y+2*u*(1-u)*t.y+u*u*b.y))}P.splice(i0,i1-i0,...br);return P};
+const sh=new T.Shape(pts(1,90)),ho=new T.Path(pts(.42,60).reverse());sh.holes.push(ho);
+let g=new T.ExtrudeGeometry(sh,{depth:26,bevelEnabled:true,bevelThickness:7,bevelSize:4,bevelOffset:-4,bevelSegments:18,steps:1,curveSegments:1});g=toCreasedNormals(g,.5);{const p=g.attributes.position,n=g.attributes.normal;g.computeBoundingBox();const z=g.boundingBox.max.z-.01;for(let i=0;i<p.count;i+=3)if(p.getZ(i)>z&&p.getZ(i+1)>z&&p.getZ(i+2)>z)for(let j=i;j<i+3;j++){const v=new T.Vector3(p.getX(j)*.0016,(p.getY(j)+44)*.0016,1).normalize();n.setXYZ(j,v.x,v.y,v.z)}}
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.append(R.domElement);
+const E=new T.Scene();E.background=new T.Color('#050505');const box=(x,y,z,w,h,d,i,c='#fff')=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i)}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
+box(-7,6,5,3,7,.1,9,'#fff1dc');box(8,3,3,1.2,9,.1,6,'#ffffff');box(0,9,1,9,1.6,.1,5);box(3,-8,5,8,1.2,.1,1.2,'#ffd9ae');box(-2,1,10,2.2,5,.1,1.4);
+const S=new T.Scene();S.environment=new T.PMREMGenerator(R).fromScene(E,.035).texture;
+const cv=document.createElement('canvas');cv.width=cv.height=1024;const x=cv.getContext('2d'),I=x.createImageData(1024,1024);let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<I.data.length;i+=4){const v=120+rnd()*70+(rnd()>.985?65:0);I.data[i]=I.data[i+1]=I.data[i+2]=v;I.data[i+3]=255}x.putImageData(I,0,0);const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(5,5);tx.anisotropy=8;
+const wl=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.MeshStandardMaterial({color:wall,map:tx,bumpMap:tx,bumpScale:.35,roughness:.62,metalness:0,envMapIntensity:.3}));wl.position.z=-20;wl.receiveShadow=true;S.add(wl);
+const m=new T.Mesh(g,new T.MeshStandardMaterial({color:metal,metalness:1,roughness:.29,envMapIntensity:1.5}));m.castShadow=m.receiveShadow=true;S.add(m);
+const L=new T.DirectionalLight('#fff0dc',3.2);L.position.set(-300,360,430);L.target.position.set(0,-40,0);L.castShadow=true;L.shadow.mapSize.set(4096,4096);Object.assign(L.shadow.camera,{left:-350,right:350,top:350,bottom:-350,near:10,far:1400});L.shadow.radius=14;L.shadow.bias=-.0008;L.shadow.normalBias=.6;S.add(L,L.target);const L2=new T.DirectionalLight('#cfd8e6',.75);L2.position.set(260,160,700);S.add(L2);
+const C=new T.PerspectiveCamera(26,W/H,1,4000);const z=+q.get('z')||760;front?C.position.set(0,-44,z):C.position.set(z*.36,-150,z*.9);C.lookAt(+q.get('x')||0,-44,0);R.render(S,C);window.done=1;
+</script>

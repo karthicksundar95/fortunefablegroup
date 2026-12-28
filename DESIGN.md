@@ -2,10 +2,11 @@
 
 ## Visual thesis
 
-Luxury editorial minimalism: cinematic architecture, precise workspaces and
-human community imagery with fashion-scale typography and restrained
-black/ivory sequencing. The imagery now signals the scale and diversity of a
-parent company rather than a fashion brand.
+The site tells a fable. The logo is a place: two stone Fs at first light, an
+elder and a child in the doorway, a seam of light. The rest of the page follows
+the form of a book: seven chapters, the last carrying a line of Tamil wisdom, a moral, and an
+unwritten next chapter. Black, ivory and paper; colour belongs only to the
+businesses, and arrives as each story is read.
 
 ## Audience and emotional objective
 
@@ -21,7 +22,10 @@ smaller atmospheric composition.
 
 ## Typography
 
-System serif and sans-serif stacks only. No external font dependencies.
+System Bodoni 72 on Apple devices; self-hosted Bodoni Moda (12 KB, OFL)
+elsewhere. System sans-serif for text. Seven sizes, all named in `:root`
+(`--t-small` to `--t-monument`), and one spacing scale (`--s1` to `--s8`).
+Labels are in sentence case, not capitals.
 
 ## Color
 
@@ -32,23 +36,38 @@ System serif and sans-serif stacks only. No external font dependencies.
 
 ## Motion
 
-Only a short hero image/title entrance plus one-time section reveals and subtle
-image scale on hover. Motion follows the reading sequence, avoids scroll
-scrubbing, and respects reduced-motion preferences.
+One idea carries all motion: light through a seam.
 
-The primary signature interaction is the “One Parent, Many Worlds” constellation:
-five business controls orbit one TFFC center, activate distinct content worlds,
-and drive a lightweight canvas network. Hero recession, a horizontal principles
-transition, and a pinned foundation frame support that narrative rather than
-competing with it.
+- Prologue (`prologue.js`): a photoreal film of the logo, scrolled frame by frame
+  (`assets/film/wide`, 214 frames, 4.7 MB; two key pictures in `assets/film/tall`
+  for phones). One WebGL shader blends frames and keeps rays, water and mist alive.
+  The elder and child stand for the fable: a story handed from old to young.
+  Scroll closes the halves and carries the visitor through the seam into the page.
+- Chapters open from a horizontal seam, then turn from grey to full colour.
+- Avvaiyar's line is lit word by word.
+- Reduced motion, data saver, no WebGL and no script all show a still of the same scene and
+  every line of text. Slow graphics get a lower resolution, not fewer frames.
+- No cursor effects.
 
-The ready-source revision adds:
+## Logo
 
-- a pointer-reactive architectural lens in the hero;
-- native View Transitions between business worlds;
-- URL-reflected world state;
-- a distinct atmospheric color for each selected business;
-- scroll and transition behavior that remains static under reduced motion.
+"The lock" (source: `brand/v16`). On this site it is ivory or black, never
+champagne, so the site keeps its own palette. It is the setting of the prologue,
+the symbol in the header and the full lockup in the footer.
+
+## Chapters
+
+One behaviour, seven compositions: film (Enkanter), a typed line becoming a bill
+(FableERP), horizon (Open Horizon), notebook page (OpenClass), one figure turning
+from grey to orange (Afield), clay meeting metal (Kota Jewels), and the verse with
+the photograph it explains (the foundation). The foundation stays last: its line
+leads into the moral.
+
+## Draft mode
+
+Anything invented carries `data-sample` and a visible "Sample" tag. It exists
+only while `<html data-draft>` is set on a page. Remove `data-draft` from all six
+pages before going live and every sample disappears.
 
 ## Anti-patterns
 

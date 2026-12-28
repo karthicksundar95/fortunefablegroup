@@ -1,245 +1,264 @@
 <!doctype html>
-<html lang="en">
+<!-- data-draft shows sample content. Remove the attribute and every sample disappears. -->
+<html lang="en" data-draft>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#11110f" />
-    <meta
-      name="description"
-      content="The Fortune Fable Company is a group of businesses across technology platforms and services, commerce, education and community impact."
-    />
-    <title>The Fortune Fable Company</title>
+    <meta name="description" content="The parent of seven businesses across technology, education, clothing, jewellery and community." />
+    <title>Fortune Fable Group</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Fortune Fable Group" />
+    <meta property="og:description" content="The parent of seven businesses across technology, education, clothing, jewellery and community." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="assets/prologue-wide.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="assets/prologue-portrait.webp" media="(max-aspect-ratio: 1/1)" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#about">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="The Fortune Fable Company, home">
-        TFFC
+      <a class="brand" href="index.html" aria-label="Fortune Fable Group, home">
+        <svg class="brand__symbol" viewBox="0 0 250 199" aria-hidden="true"><path fill="currentColor" d="M191 43L191 0L0 0L0 199L50 199L50 147L191 147L191 104L50 104L50 43ZM59 156L59 199L250 199L250 0L200 0L200 52L59 52L59 95L200 95L200 156Z"/></svg>
+        <svg class="brand__lockup" viewBox="0 0 2473.65 199" aria-hidden="true"><path fill="currentColor"  d="M191 43L191 0L0 0L0 199L50 199L50 147L191 147L191 104L50 104L50 43ZM59 156L59 199L250 199L250 0L200 0L200 52L59 52L59 95L200 95L200 156Z"/><path fill="currentColor" transform="translate(322 157) scale(1.15)" d="M0 -100L12.5 -100L12.5 0L0 0ZM0 -100L56 -100L48.25 -87.5L0 -87.5ZM0 -57L47 -57L39.25 -44.5L0 -44.5ZM77 -50A52 52 0 0 1 181 -50A52 52 0 0 1 77 -50ZM89.5 -50A39.5 39.5 0 0 0 168.5 -50A39.5 39.5 0 0 0 89.5 -50ZM220 -100L232.5 -100L232.5 0L220 0ZM220 -100H251A28 28 0 0 1 251 -44H220ZM220 -87.5V-56.5H251A15.5 15.5 0 0 0 251 -87.5ZM244 -50L259 -50L284 0L269 0ZM307 -100L381 -100L373.25 -87.5L314.75 -87.5ZM337.75 -100L350.25 -100L350.25 0L337.75 0ZM413 -100V-36A36 36 0 0 0 485 -36V-100H472.5V-36A23.5 23.5 0 0 1 425.5 -36V-100ZM527 -100L539.5 -100L539.5 0L527 0ZM592.5 -100L605 -100L605 0L592.5 0ZM527 -100L543.5 -100L605 0L588.5 0ZM648 -100L660.5 -100L660.5 0L648 0ZM648 -100L704 -100L696.25 -87.5L648 -87.5ZM648 -57L695 -57L687.25 -44.5L648 -44.5ZM648 -12.5L698.25 -12.5L706 0L648 0ZM796 -100L808.5 -100L808.5 0L796 0ZM796 -100L852 -100L844.25 -87.5L796 -87.5ZM796 -57L843 -57L835.25 -44.5L796 -44.5ZM858 0L897.12 -100L910.88 -100L950 0L936.25 0L904 -83.78L871.75 0ZM879.16 -32L928.84 -32L933.73 -20.5L874.27 -20.5ZM982 -100L994.5 -100L994.5 0L982 0ZM982 -100H1010.25A26.75 26.75 0 0 1 1010.25 -46.5H982ZM982 -87.5V-59H1010.25A14.25 14.25 0 0 0 1010.25 -87.5ZM982 -59H1013.5A29.5 29.5 0 0 1 1013.5 0H982ZM982 -46.5V-12.5H1013.5A17 17 0 0 0 1013.5 -46.5ZM1082 -100L1094.5 -100L1094.5 0L1082 0ZM1082 -12.5L1129.25 -12.5L1137 0L1082 0ZM1172 -100L1184.5 -100L1184.5 0L1172 0ZM1172 -100L1228 -100L1220.25 -87.5L1172 -87.5ZM1172 -57L1219 -57L1211.25 -44.5L1172 -44.5ZM1172 -12.5L1222.25 -12.5L1230 0L1172 0ZM1410.64 -84.79A52 52 0 1 0 1423.91 -47H1378V-34.5H1408.33A39.5 39.5 0 1 1 1401.35 -76.43ZM1463 -100L1475.5 -100L1475.5 0L1463 0ZM1463 -100H1494A28 28 0 0 1 1494 -44H1463ZM1463 -87.5V-56.5H1494A15.5 15.5 0 0 0 1494 -87.5ZM1487 -50L1502 -50L1527 0L1512 0ZM1556 -50A52 52 0 0 1 1660 -50A52 52 0 0 1 1556 -50ZM1568.5 -50A39.5 39.5 0 0 0 1647.5 -50A39.5 39.5 0 0 0 1568.5 -50ZM1698 -100V-36A36 36 0 0 0 1770 -36V-100H1757.5V-36A23.5 23.5 0 0 1 1710.5 -36V-100ZM1812 -100L1824.5 -100L1824.5 0L1812 0ZM1812 -100H1842A29 29 0 0 1 1842 -42H1812ZM1812 -87.5V-54.5H1842A16.5 16.5 0 0 0 1842 -87.5Z"/></svg>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="#about">The group</a>
+        <a href="company.html">The group</a>
         <a href="#businesses">Businesses</a>
+        <a href="news.html">News</a>
+        <a href="careers.html">Careers</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero-image"
-          src="assets/group-architecture.jpg"
-          alt=""
-          width="2000"
-          height="1333"
-          fetchpriority="high"
-        />
-        <img
-          class="hero-lens"
-          src="assets/group-architecture.jpg"
-          alt=""
-          width="2000"
-          height="1333"
-          aria-hidden="true"
-        />
-        <div class="hero-shade"></div>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="hero-kicker">A family of businesses, built for lasting work</p>
-          <h1 id="hero-title">
-            <span>The Fortune</span>
-            <span>Fable Company</span>
-          </h1>
-          <div class="hero-actions">
-            <p>Businesses across technology, education, commerce and community.</p>
-            <a href="#about">
-              Explore the group
-              <span class="action-line" aria-hidden="true"></span>
-            </a>
+      <section class="prologue" aria-labelledby="hero-title" data-prologue>
+        <div class="prologue-stage">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="assets/prologue-portrait.webp" />
+            <img class="prologue-still" src="assets/prologue-wide.webp" alt="" width="2000" height="1125" fetchpriority="high" />
+          </picture>
+          <canvas class="prologue-canvas" aria-hidden="true"></canvas>
+          <div class="prologue-title" data-from="-1" data-to="0.16">
+            <h1 class="monument" id="hero-title">Fortune<br />Fable Group</h1>
+            <p>Every fortune begins as a story someone believed.</p>
           </div>
-        </div>
-        <p class="hero-scroll" aria-hidden="true">Scroll to discover</p>
-      </section>
-
-      <section id="about" class="belief section-pad reveal-section">
-        <p class="section-label">01 / The group</p>
-        <div class="belief-grid">
-          <h2>Every enduring<br />business begins<br />with belief.</h2>
-          <div class="belief-copy">
-            <p class="lead">
-              We build, back and look after companies that turn good ideas
-              into lasting work.
-            </p>
-            <p>
-              The Fortune Fable Company is the parent of a growing family of
-              businesses. Each one runs on its own terms, with its own name,
-              customers and craft.
-            </p>
-            <p>
-              What they share is a way of working: patient capital, clear
-              thinking, honest products and responsibility to the communities
-              around them.
-            </p>
-            <a class="plain-link" href="#businesses">Our businesses</a>
+          <p class="line" data-from="0.18" data-to="0.35">Fortune is<br />what we build.</p>
+          <p class="line line--right" data-from="0.35" data-to="0.52">Fable is the story<br />it leaves behind.</p>
+          <p class="line line--centre" data-from="0.54" data-to="0.74">Neither is whole without the other.</p>
+          <div class="prologue-tools" data-from="-1" data-to="0.88">
+            <button type="button" data-sound aria-pressed="false">Sound off</button>
+            <a href="#about">Skip the opening</a>
           </div>
         </div>
       </section>
 
-      <section id="businesses" class="practice section-pad reveal-section">
-        <div class="section-heading">
-          <p class="section-label">02 / Our businesses</p>
-          <h2>Five streams.<br />One shared way of working.</h2>
+      <section id="about" class="band reveal">
+        <div class="split">
+          <h2 class="display">Every enduring business begins with belief.</h2>
+          <div class="copy">
+            <p class="lead">We build, back and look after companies that turn good ideas into lasting work.</p>
+            <p>Fortune Fable Group is the parent of seven businesses. Each runs on its own terms, with its own name, customers and craft. What they share is patience, honest products and a duty to the communities around them.</p>
+            <a class="go" href="company.html">How the group works</a>
+          </div>
         </div>
-        <div class="worlds" data-scroll="worlds">
-          <canvas class="worlds__network" aria-hidden="true"></canvas>
-          <div class="worlds__center" aria-hidden="true">
-            <span>TFFC</span>
-            <small>One group</small>
-          </div>
-          <div class="worlds__index" aria-label="Business streams">
-            <button class="world-tab is-active" type="button" data-world="technology">
-              <span>01</span> Technology
-            </button>
-            <button class="world-tab" type="button" data-world="community">
-              <span>02</span> Community
-            </button>
-            <button class="world-tab" type="button" data-world="study">
-              <span>03</span> Study
-            </button>
-            <button class="world-tab" type="button" data-world="learning">
-              <span>04</span> Learning
-            </button>
-            <button class="world-tab" type="button" data-world="commerce">
-              <span>05</span> Commerce
-            </button>
-          </div>
-          <div class="world-stage" aria-live="polite">
-            <div class="world-stage__counter" aria-hidden="true">
-              <span class="world-current">01</span>
-              <span>/ 05</span>
-            </div>
-            <div class="world-stage__ghost" aria-hidden="true">Technology</div>
-            <article class="world-panel is-active" data-panel="technology">
-              <p class="world-panel__eyebrow">Technology platforms &amp; services</p>
-              <h3>Enkanter.ai</h3>
-              <p>Websites, software platforms, AI solutions and digital systems for clients.</p>
-              <a href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Enter Enkanter.ai</a>
-              <div class="world-panel__links">
-                <a href="https://kuehandkopi-tn8c.vercel.app/" target="_blank" rel="noreferrer">Kueh &amp; Kopi</a>
-                <a href="https://astrix-omega.vercel.app/" target="_blank" rel="noreferrer">Astrix</a>
-                <a href="https://lik-mu.vercel.app/" target="_blank" rel="noreferrer">Lik</a>
+        <dl class="record" aria-label="The group in numbers">
+          <div><dt>7</dt><dd>businesses, across technology, education, clothing, jewellery and community</dd></div>
+          <div data-sample><dt>2024</dt><dd>the year the first of them began <span class="tag">Sample</span></dd></div>
+          <div data-sample><dt>24</dt><dd>people working across the group <span class="tag">Sample</span></dd></div>
+          <div data-sample><dt>3</dt><dd>places we work from: Chennai, Bengaluru, London <span class="tag">Sample</span></dd></div>
+        </dl>
+      </section>
+
+      <section id="businesses" class="on-black" aria-labelledby="stories-title">
+        <div class="band reveal">
+          <h2 class="display" id="stories-title">Seven stories,<br />still being written.</h2>
+          <ol class="index">
+            <li><a href="#enkanter"><span class="lead">One</span><strong class="title">Enkanter.ai</strong><em>Technology</em></a></li>
+            <li><a href="#fable-erp"><span class="lead">Two</span><strong class="title">FableERP</strong><em>Business software</em></a></li>
+            <li><a href="#open-horizon"><span class="lead">Three</span><strong class="title">Open Horizon</strong><em>Study abroad</em></a></li>
+            <li><a href="#openclass"><span class="lead">Four</span><strong class="title">OpenClass</strong><em>Learning</em></a></li>
+            <li><a href="#afield"><span class="lead">Five</span><strong class="title">Afield</strong><em>Clothing</em></a></li>
+            <li><a href="#kota"><span class="lead">Six</span><strong class="title">Kota Jewels</strong><em>Jewellery</em></a></li>
+            <li><a href="#foundation"><span class="lead">Seven</span><strong class="title">Eyalvathu Karavel Foundation</strong><em>Community</em></a></li>
+          </ol>
+        </div>
+
+        <article id="enkanter" class="chapter chapter--enkanter" data-chapter aria-labelledby="t1">
+          <div class="chapter-frame">
+            <div class="media" aria-hidden="true"><video src="assets/chapters/enkanter.mp4" poster="assets/chapters/enkanter-2000.webp" muted loop playsinline preload="none"></video></div>
+            <p class="line">A good idea was waiting for someone to build it.</p>
+            <div class="foot">
+              <div class="about">
+                <h3 class="title" id="t1">Enkanter.ai</h3>
+                <p class="measure">Software products, AI systems and digital growth for businesses, from one team and from first idea to launch.</p>
+                <a class="go" href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Visit Enkanter.ai</a>
               </div>
-            </article>
-            <article class="world-panel" data-panel="community" hidden>
-              <p class="world-panel__eyebrow">Community</p>
-              <h3>Eyalvathu<br />Karavel Foundation</h3>
-              <p>Nutrition and learning support for children in Tamil Nadu, with transparent, documented outreach.</p>
-              <a href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Enter the foundation</a>
-            </article>
-            <article class="world-panel" data-panel="study" hidden>
-              <p class="world-panel__eyebrow">Education</p>
-              <h3>Abroad Study<br />Consultancy</h3>
-              <p>Guidance for students through education choices, applications and preparation for studying abroad.</p>
-              <a href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Enter consultancy</a>
-            </article>
-            <article class="world-panel" data-panel="learning" hidden>
-              <p class="world-panel__eyebrow">Learning</p>
-              <h3>Education<br />Company</h3>
-              <p>Online instruction in AI, agentic systems, data science and analytics, shaped around the learner.</p>
-              <a href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">Enter education company</a>
-            </article>
-            <article class="world-panel" data-panel="commerce" hidden>
-              <p class="world-panel__eyebrow">Commerce / jewellery</p>
-              <h3>Kota<br />Jewels</h3>
-              <p>Sculptural, everyday jewellery in warm metal tones, designed to move with you.</p>
-              <a href="https://kota-jewels.vercel.app/websites/kota-jewels/v1/" target="_blank" rel="noreferrer">Enter Kota Jewels</a>
-            </article>
+              <ul class="works" aria-label="Sites built by Enkanter">
+                <li><a class="" href="https://kuehandkopi-tn8c.vercel.app/" target="_blank" rel="noreferrer">Kueh &amp; Kopi <span>Live site</span></a></li>
+                <li><a class="" href="https://astrix-omega.vercel.app/" target="_blank" rel="noreferrer">Astrix <span>Live site</span></a></li>
+                <li><a class="" href="https://lik-mu.vercel.app/" target="_blank" rel="noreferrer">Lik <span>Live site</span></a></li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </article>
 
-      <section class="stream-transition" aria-hidden="true" data-scroll="track">
-        <div class="stream-transition__line"></div>
-        <div class="stream-transition__words">
-          <span>Independence</span>
-          <span>Patience</span>
-          <span>Craft</span>
-          <span>Responsibility</span>
-        </div>
-      </section>
-
-      <section class="interlude" aria-label="Visual story" data-scroll="story">
-        <div class="interlude-frame">
-          <img
-            src="assets/community.jpg"
-            alt="Children smiling together in a community setting"
-            width="2000"
-            height="1333"
-            loading="lazy"
-          />
-          <div class="interlude-copy">
-            <p>A company is measured<br />by what it gives back.</p>
-            <span>Eyalvathu Karavel Foundation / community commitment</span>
+        <article id="fable-erp" class="chapter chapter--erp" data-chapter aria-labelledby="t2">
+          <div class="chapter-frame">
+            <p class="line">The owner asked<br />where the money went.<br />Every number answered.</p>
+            <div class="media"><img src="assets/chapters/erp-2000.webp" srcset="assets/chapters/erp-1000.webp 1000w, assets/chapters/erp-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="FableERP turning one typed line into a purchase invoice for 5 kg of tomatoes, with a total of 168 rupees" width="2000" height="1250" loading="lazy" /></div>
+            <div class="text">
+              <p class="typed"><span>bill fresh 5x tomato @32 gst5</span></p>
+              <p class="measure typed-result">One typed line becomes a finished bill.</p>
+              <div class="about">
+                <h3 class="title" id="t2">FableERP</h3>
+                <p class="measure">Accounts, stock, sales and purchasing in one place, with every figure traceable to where it came from. Restaurants come first.</p>
+                <p class="status">In development</p>
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <article id="open-horizon" class="chapter chapter--horizon" data-chapter aria-labelledby="t3">
+          <div class="chapter-frame">
+            <div class="media" aria-hidden="true"><img src="assets/chapters/horizon-2000.webp" srcset="assets/chapters/horizon-1000.webp 1000w, assets/chapters/horizon-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 100vw" alt="" width="2000" height="1123" loading="lazy" /></div>
+            <p class="line">A student reached the edge of the map and kept going.</p>
+            <ul class="places" aria-label="Destinations"><li>United Kingdom</li><li>Canada</li><li>Australia</li><li>Europe</li></ul>
+            <div class="foot">
+              <h3 class="title" id="t3">Open Horizon</h3>
+              <p class="measure">Personal guidance for studying and working abroad: the right course, a strong application, the visa and the move.</p>
+              <a class="go" href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Visit Open Horizon</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="openclass" class="chapter chapter--class" data-chapter aria-labelledby="t4">
+          <div class="chapter-frame">
+            <div class="media"><img src="assets/chapters/class-2000.webp" srcset="assets/chapters/class-1000.webp 1000w, assets/chapters/class-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="A young man writing in a notebook under a single desk lamp" width="1440" height="1800" loading="lazy" /></div>
+            <div class="text">
+              <p class="line">Machines learned to think. Someone had to teach the people.</p>
+              <ol class="lesson">
+                <li><strong class="lead">See the idea</strong><p>Understand it without the jargon.</p></li>
+                <li><strong class="lead">Build it live</strong><p>Turn the lesson into working code.</p></li>
+                <li><strong class="lead">Make it yours</strong><p>Apply it to a problem you care about.</p></li>
+              </ol>
+              <div class="about">
+                <h3 class="title" id="t4">OpenClass</h3>
+                <p class="measure">A live online studio for understanding AI by making with it, in small classes, over eight guided sessions.</p>
+                <a class="go" href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">Visit OpenClass</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="afield" class="chapter chapter--afield" data-chapter aria-labelledby="t5">
+          <div class="chapter-frame">
+            <div class="media" aria-hidden="true"><img src="assets/chapters/afield-2000.webp" srcset="assets/chapters/afield-1000.webp 1000w, assets/chapters/afield-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="" width="943" height="1500" loading="lazy" /></div>
+            <p class="line">Everyone else<br />wore grey.</p>
+            <div class="about">
+              <h3 class="title" id="t5">Afield</h3>
+              <p class="measure">Streetwear in black, with one source of heat, for people who go a little further.</p>
+              <p class="status">In development</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="kota" class="chapter chapter--kota" data-chapter aria-labelledby="t6">
+          <div class="chapter-frame">
+            <div class="media media--clay" aria-hidden="true"><img src="assets/chapters/clay-2000.webp" srcset="assets/chapters/clay-1000.webp 1000w, assets/chapters/clay-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="" width="1600" height="2400" loading="lazy" /></div>
+            <div class="media media--worn" aria-hidden="true"><img src="assets/chapters/kota-2000.webp" srcset="assets/chapters/kota-1000.webp 1000w, assets/chapters/kota-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="" width="1800" height="2697" loading="lazy" /></div>
+            <p class="line"><span>What began in clay</span> <span>came to be worn.</span></p>
+            <div class="foot about">
+              <h3 class="title" id="t6">Kota Jewels</h3>
+              <p class="measure">Sculptural jewellery in warm, tarnish-resistant metal, drawn from India’s terracotta tradition.</p>
+              <a class="go" href="https://kota-jewels.vercel.app/websites/kota-jewels/v1/" target="_blank" rel="noreferrer">Visit Kota Jewels</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="foundation" class="chapter chapter--foundation" data-chapter aria-labelledby="t7">
+          <div class="chapter-frame">
+            <div class="media"><img src="assets/chapters/foundation-2000.webp" srcset="assets/chapters/foundation-1000.webp 1000w, assets/chapters/foundation-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 60vw" alt="A woman serving rice to long rows of seated children in a stone courtyard" width="2000" height="1333" loading="lazy" /></div>
+            <div class="text">
+              <div class="verse">
+                <p class="verse-tamil" lang="ta"><span>இயல்வது</span> <span>கரவேல்</span></p>
+                <p class="lead">Do not withhold what you are able to give.</p>
+                <p class="measure">The poet Avvaiyar taught this line to children in Tamil, many centuries ago. Our foundation carries it as its name. The rest of the group is asked to live by it.</p>
+              </div>
+              <div class="given">
+                <p class="title">A child cannot learn on an empty plate.</p>
+                <div class="about">
+                  <h3 class="lead" id="t7">Eyalvathu Karavel Foundation</h3>
+                  <p class="measure">Meals and learning support for children in Tamil Nadu. More than 365 days of food distribution, documented in photographs open to everyone.</p>
+                  <a class="go" href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Visit the foundation</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section class="principles section-pad reveal-section" aria-labelledby="principles-title">
-        <p class="section-label">Principles / How the group works</p>
-        <h2 id="principles-title">Fewer things.<br />Made properly.</h2>
-        <ol>
-          <li>
-            <span>I</span>
-            <div>
-              <h3>Independence</h3>
-              <p>Each business keeps its own identity, leadership and pace.</p>
-            </div>
-          </li>
-          <li>
-            <span>II</span>
-            <div>
-              <h3>Patience</h3>
-              <p>We favour lasting value over fast noise.</p>
-            </div>
-          </li>
-          <li>
-            <span>III</span>
-            <div>
-              <h3>Craft</h3>
-              <p>Fewer things, made properly.</p>
-            </div>
-          </li>
-          <li>
-            <span>IV</span>
-            <div>
-              <h3>Responsibility</h3>
-              <p>Success is shared with the communities we serve.</p>
-            </div>
-          </li>
+      <section class="band reveal" aria-labelledby="moral">
+        <h2 class="display" id="moral">The moral of the story.</h2>
+        <ol class="rows">
+          <li><h3 class="title">Independence</h3><p>Each business keeps its own identity, leadership and pace.</p></li>
+          <li><h3 class="title">Patience</h3><p>We favour lasting value over fast noise.</p></li>
+          <li><h3 class="title">Craft</h3><p>Fewer things, made properly.</p></li>
+          <li><h3 class="title">Responsibility</h3><p>Success is shared with the communities we serve.</p></li>
         </ol>
       </section>
 
-      <section id="contact" class="contact section-pad reveal-section">
-        <p class="section-label">03 / Begin</p>
-        <h2>Let us build<br />something that lasts.</h2>
-        <a class="contact-link" href="mailto:hello@fortunefable.com">
-          hello@fortunefable.com
-        </a>
-        <p class="demo-note">
-          Ideas, investment and collaboration across the group. Join one of our
-          businesses or contact us for media enquiries and brand assets.
-        </p>
+      <section id="contact" class="ending" aria-labelledby="ending-title">
+        <div class="ending-view">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="assets/day-portrait.webp" />
+            <img src="assets/day-wide.webp" alt="" width="2000" height="1125" loading="lazy" />
+          </picture>
+          <h2 class="display" id="ending-title">The next chapter<br />is unwritten.</h2>
+        </div>
+        <div class="routes">
+          <div><h3 class="title">Bring us an idea</h3><p>For founders with something worth building and the patience to build it well.</p><a class="go" href="mailto:hello@fortunefable.com?subject=An%20idea">Write to us</a></div>
+          <div><h3 class="title">Work alongside us</h3><p>For partners, investors and anyone who wants to help the foundation reach further.</p><a class="go" href="mailto:hello@fortunefable.com?subject=Partnership">Start a conversation</a></div>
+          <div><h3 class="title">Tell the story</h3><p>For journalists who need facts, pictures or a person to speak to.</p><a class="go" href="mailto:hello@fortunefable.com?subject=Press">Ask the group</a></div>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <span>The Fortune Fable Company</span>
-      <span>Technology / Education / Commerce / Community</span>
-      <a href="#main">Back to top ↑</a>
+    <footer class="site-footer on-black">
+      <div class="footer-lockup" role="img" aria-label="Fortune Fable Group"><svg class="" viewBox="0 0 2473.65 199" aria-hidden="true"><path fill="currentColor"  d="M191 43L191 0L0 0L0 199L50 199L50 147L191 147L191 104L50 104L50 43ZM59 156L59 199L250 199L250 0L200 0L200 52L59 52L59 95L200 95L200 156Z"/><path fill="currentColor" transform="translate(322 157) scale(1.15)" d="M0 -100L12.5 -100L12.5 0L0 0ZM0 -100L56 -100L48.25 -87.5L0 -87.5ZM0 -57L47 -57L39.25 -44.5L0 -44.5ZM77 -50A52 52 0 0 1 181 -50A52 52 0 0 1 77 -50ZM89.5 -50A39.5 39.5 0 0 0 168.5 -50A39.5 39.5 0 0 0 89.5 -50ZM220 -100L232.5 -100L232.5 0L220 0ZM220 -100H251A28 28 0 0 1 251 -44H220ZM220 -87.5V-56.5H251A15.5 15.5 0 0 0 251 -87.5ZM244 -50L259 -50L284 0L269 0ZM307 -100L381 -100L373.25 -87.5L314.75 -87.5ZM337.75 -100L350.25 -100L350.25 0L337.75 0ZM413 -100V-36A36 36 0 0 0 485 -36V-100H472.5V-36A23.5 23.5 0 0 1 425.5 -36V-100ZM527 -100L539.5 -100L539.5 0L527 0ZM592.5 -100L605 -100L605 0L592.5 0ZM527 -100L543.5 -100L605 0L588.5 0ZM648 -100L660.5 -100L660.5 0L648 0ZM648 -100L704 -100L696.25 -87.5L648 -87.5ZM648 -57L695 -57L687.25 -44.5L648 -44.5ZM648 -12.5L698.25 -12.5L706 0L648 0ZM796 -100L808.5 -100L808.5 0L796 0ZM796 -100L852 -100L844.25 -87.5L796 -87.5ZM796 -57L843 -57L835.25 -44.5L796 -44.5ZM858 0L897.12 -100L910.88 -100L950 0L936.25 0L904 -83.78L871.75 0ZM879.16 -32L928.84 -32L933.73 -20.5L874.27 -20.5ZM982 -100L994.5 -100L994.5 0L982 0ZM982 -100H1010.25A26.75 26.75 0 0 1 1010.25 -46.5H982ZM982 -87.5V-59H1010.25A14.25 14.25 0 0 0 1010.25 -87.5ZM982 -59H1013.5A29.5 29.5 0 0 1 1013.5 0H982ZM982 -46.5V-12.5H1013.5A17 17 0 0 0 1013.5 -46.5ZM1082 -100L1094.5 -100L1094.5 0L1082 0ZM1082 -12.5L1129.25 -12.5L1137 0L1082 0ZM1172 -100L1184.5 -100L1184.5 0L1172 0ZM1172 -100L1228 -100L1220.25 -87.5L1172 -87.5ZM1172 -57L1219 -57L1211.25 -44.5L1172 -44.5ZM1172 -12.5L1222.25 -12.5L1230 0L1172 0ZM1410.64 -84.79A52 52 0 1 0 1423.91 -47H1378V-34.5H1408.33A39.5 39.5 0 1 1 1401.35 -76.43ZM1463 -100L1475.5 -100L1475.5 0L1463 0ZM1463 -100H1494A28 28 0 0 1 1494 -44H1463ZM1463 -87.5V-56.5H1494A15.5 15.5 0 0 0 1494 -87.5ZM1487 -50L1502 -50L1527 0L1512 0ZM1556 -50A52 52 0 0 1 1660 -50A52 52 0 0 1 1556 -50ZM1568.5 -50A39.5 39.5 0 0 0 1647.5 -50A39.5 39.5 0 0 0 1568.5 -50ZM1698 -100V-36A36 36 0 0 0 1770 -36V-100H1757.5V-36A23.5 23.5 0 0 1 1710.5 -36V-100ZM1812 -100L1824.5 -100L1824.5 0L1812 0ZM1812 -100H1842A29 29 0 0 1 1842 -42H1812ZM1812 -87.5V-54.5H1842A16.5 16.5 0 0 0 1842 -87.5Z"/></svg></div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="company.html">The group</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Enkanter.ai</a></li>
+          <li><a href="index.html#fable-erp">FableERP</a></li>
+          <li><a href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Eyalvathu Karavel Foundation</a></li>
+          <li><a href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Open Horizon</a></li>
+          <li><a href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">OpenClass</a></li>
+          <li><a href="index.html#afield">Afield</a></li>
+          <li><a href="https://kota-jewels.vercel.app/websites/kota-jewels/v1/" target="_blank" rel="noreferrer">Kota Jewels</a></li>
+        </ul>
+        <ul>
+          <li><a href="mailto:hello@fortunefable.com">hello@fortunefable.com</a></li>
+        </ul>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="legal.html">Legal and credits</a></li>
+        </ul>
+      </div>
+      <div class="footer-end small">
+        <span>© 2026 Fortune Fable Group</span>
+        <a href="#main">Back to top</a>
+      </div>
     </footer>
+    <p class="draft-note">Draft with samples</p>
+    <script src="prologue.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

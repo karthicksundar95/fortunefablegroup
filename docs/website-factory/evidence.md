@@ -72,3 +72,44 @@ the existing repository storefront. Only the visual direction and stock
 photography remain concept-stage. Automated 375/768/1280/1920 viewport checks,
 200% reflow, menu interaction testing, and Unslop review remain unperformed
 because those tools were unavailable or denied in the session.
+
+## 2026-12-28: logo and rename update
+
+- Chrome (Playwright), local server: no page errors; no sideways overflow at
+  360, 375, 768, 1280 and 1920.
+- Five business tabs select the matching panel, counter and preview; arrow keys
+  work; header hides and returns; menu closes on Escape.
+- Reduced motion, scripts off and the non-Apple fallback font checked.
+- All eight outbound business links returned 200.
+- Impeccable detector: 24 findings before, 6 after. Hallmark sloplint: 41
+  before, 42 after; mostly the existing editorial style (numbered labels,
+  uppercase text, colour literals).
+- Not run: Lighthouse, Safari, Firefox, real devices, 200% reflow.
+
+## 2026-12-28: the fable (replaces the layout tested above)
+
+- Chrome: no page errors, no sideways overflow at 360 to 1920; navigation,
+  chapter links, phone menu, returning header and film playback checked.
+- WebKit (Safari engine): prologue, chapter and verse render correctly.
+- Prologue: 49 to 61 frames per second at 1440x900 on the development Mac.
+- Reduced motion and scripts off: still image and every line of text visible.
+- Impeccable 8 findings; Hallmark sloplint 21 (42 before).
+- Not run: Firefox, real phones, low-end graphics, Lighthouse.
+
+## 2026-12-28: six-page version
+
+- Chrome, Firefox and WebKit (Safari engine): opening, chapters, verse, ending.
+- No sideways overflow at 320 to 1920; menu, sound, skip link, anchors and
+  internal links checked; draft mode off leaves no sample visible on any page.
+- Lighthouse, local: performance 100 mobile and desktop, accessibility 96,
+  best practices 100, SEO 100. The accessibility flag is the unlit Tamil line.
+- Hallmark 9 failures (21 before); Impeccable 6 (8 before), mostly display type
+  and full-bleed sections that are intended.
+- Not run: a physical phone, the live server, a screen reader.
+
+## Photoreal opening, 2026-12-28
+
+- 60 to 61 frames per second at rest and while scrolling the whole opening in 8 s (1440x900, development Mac), no late frames.
+- Chrome, Firefox and WebKit render the film correctly; no overflow at 320 to 1920.
+- Reduced motion and no-script pages checked.
+- Not run: physical phone, live server.
