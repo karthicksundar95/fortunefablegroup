@@ -1,4 +1,4 @@
-/* The prologue: two halves of the logo meet, lock, and the visitor passes through the seam.
+/* The prologue: the stone mark stands lit like a doorway, and the visitor passes through its seam.
    Scroll moves a photographed film frame by frame. One small shader blends neighbouring
    frames and keeps the light, water and mist alive while the visitor stands still. */
 (() => {
@@ -11,10 +11,11 @@
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
   if (!gl) return;
 
-  // Two cuts of the same film. `lock` is the frame where the halves meet; `sun` and `water` follow the light and the shoreline.
+  // Wide screens get a filmed move. Phones get one tall picture and the camera does the rest.
+  // `light` holds [frame, sun x, sun y, waterline].
   const FILMS = {
-    wide: { path: "assets/film/wide/", count: 214, lock: 95, width: 1600, height: 900, light: [[0, 0.5, 0.56, 0.655], [45, 0.48, 0.57, 0.68], [95, 0.5, 0.578, 0.69], [155, 0.5, 0.58, 0.76], [213, 0.5, 0.52, 0.95]] },
-    tall: { path: "assets/film/tall/", count: 2, lock: 1, cut: true, width: 1080, height: 1920, light: [[0, 0.503, 0.542, 0.585], [1, 0.5, 0.552, 0.63]] }
+    wide: { path: "assets/film/wide/", count: 119, width: 1600, height: 900, light: [[0, 0.5, 0.578, 0.69], [60, 0.5, 0.58, 0.76], [118, 0.5, 0.52, 0.95]] },
+    tall: { path: "assets/film/tall/", count: 1, still: true, width: 1080, height: 1920, light: [[0, 0.5, 0.552, 0.63]] }
   };
   let film = FILMS[innerWidth / innerHeight < 0.8 ? "tall" : "wide"];
 
@@ -45,21 +46,20 @@ void main(){
   // Light shafts gathered from the picture itself, so the stones really do cut them.
   vec2 d=(uSun-p)/${RAYS}.; float shaft=0., w=1., j=hash(gl_FragCoord.xy+fract(uTime)*61.);
   vec2 s=p+d*j;
-  for(int i=0;i<${RAYS};i++){ float l=film(s).g; shaft+=smoothstep(.62,1.,l)*w; w*=${(0.95 ** (22 / RAYS)).toFixed(4)}; s+=d; }
+  for(int i=0;i<${RAYS};i++){ float l=film(s).g; shaft+=smoothstep(.55,.95,l)*w; w*=${(0.95 ** (22 / RAYS)).toFixed(4)}; s+=d; }
   shaft/=${(RAYS * 0.59).toFixed(2)}; vec2 a=p-uSun; float ang=atan(a.y,a.x);
   float sweep=.55+.9*noise(vec2(ang*5.,uTime*.16))*noise(vec2(ang*13.+4.,uTime*.1+3.))*2.;
   float air=.6+.8*noise(p*vec2(3.,7.)+vec2(uTime*.07,uTime*.02));
-  c=1.-(1.-min(c,1.))*(1.-clamp(shaft*uBeam*sweep*air*.3,0.,.8)*vec3(1.,.985,.94));
+  c=1.-(1.-min(c,1.))*(1.-clamp(shaft*uBeam*sweep*air*.3,0.,.8)*vec3(1.,.74,.36));
   // Mist lying along the waterline.
   float band=exp(-pow((p.y-uWater+.015)*13.,2.));
   float m=noise(vec2(p.x*4.-uTime*.05,p.y*13.))*noise(vec2(p.x*9.+uTime*.035,p.y*22.+5.));
-  c+=band*m*.22*uLive*vec3(1.,.985,.95);
+  c+=band*m*.22*uLive*vec3(.86,.93,.80);
   float glow=exp(-length((p-uSun)*vec2(uRes.x/uRes.y,1.))*3.2);
-  c+=uFlash*(glow*.9+.06);
+  c+=uFlash*(glow*.7+.03)*vec3(1.,.78,.42);
   c*=1.-.32*smoothstep(.45,1.05,length((v-.5)*vec2(1.25,1.1)));
   c+=(hash(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.028;
-  float y=dot(c,vec3(.3,.59,.11)); c=mix(c,y*vec3(1.012,1.,.965),.75);
-  c=mix(c,vec3(.9098,.8941,.8549),uFlood);
+  c=mix(c,vec3(.9529,.9333,.8863),uFlood);
   gl_FragColor=vec4(c,1.);
 }`;
 
@@ -141,9 +141,8 @@ void main(){
     const box = root.getBoundingClientRect();
     return clamp(-box.top / (box.height - innerHeight));
   }
-  const LOCK = 0.55, GO = 0.66;
-  // On phones the film is two pictures: the flash hides the cut, and the camera does the rest.
-  const place = (p) => film.cut ? ease(LOCK - 0.03, LOCK + 0.01, p) : p < LOCK ? mix(0, film.lock, p / LOCK) : p < GO ? film.lock : mix(film.lock, film.count - 1, clamp((p - GO) / (0.965 - GO)));
+  const GO = 0.12, DOOR = 0.8;
+  const place = (p) => film.still ? 0 : (film.count - 1) * clamp((p - GO) / (0.965 - GO));
   const along = (track, at) => {                       // [[frame, x, y], ...]
     let k = 0; while (k < track.length - 2 && at > track[k + 1][0]) k++;
     const [a, b] = [track[k], track[k + 1] ?? track[k]], x = clamp((at - a[0]) / ((b[0] - a[0]) || 1));
@@ -154,21 +153,24 @@ void main(){
     const near = place(p), rest = Math.round(near);
     // At rest the picture settles on one whole frame, so it is always sharp.
     still += ((moving ? 0 : 1) - still) * 0.08;
-    const at = mix(near, rest, film.cut ? 0 : still), pair = around(at);
+    const at = mix(near, rest, film.still ? 0 : still), pair = around(at);
     if (!pair) return false;
     size();
     gl.viewport(0, 0, canvas.width, canvas.height);
     const screen = canvas.width / canvas.height, shape = film.width / film.height;
     show(0, pair.a, pair.b); show(1, pair.b, pair.a);
     gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1f(U.uMix, pair.mix);
-    const fly = ease(GO + 0.05, 0.86, p), [sx, sy, water] = along(film.light, at);
+    const fly = ease(0.3, 0.84, p), [sx, sy, water] = along(film.light, at);
     const jolt = flash * flash * 0.006;
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform2f(U.uCover, Math.min(1, screen / shape), Math.min(1, shape / screen));
-    const push = film.cut ? Math.pow(ease(GO, 1, p), 2) : 0, lean = film.cut ? 0.06 * ease(0, LOCK, p) : 0;
-    gl.uniform1f(U.uZoom, 0.965 - 0.01 * Math.sin(time * 0.16) * (1 - fly));
-    gl.uniform1f(U.uPush, (1 - lean) * mix(1, 0.05, push));
-    gl.uniform2f(U.uShift, px * 0.009 + Math.sin(time * 71) * jolt, -py * 0.007 + Math.sin(time * 57) * jolt);
+    const push = film.still ? Math.pow(ease(0.1, 1, p), 2) : 0;
+    // The opening view sets the stone to one side, beside the headline; then the camera squares up.
+    const aside = film.still ? 0 : 1 - ease(0.04, 0.34, p), zoom = mix(0.965, 0.9, aside);
+    const half = Math.min(1, screen / shape) * zoom / 2, tall = Math.min(1, shape / screen) * zoom / 2;
+    gl.uniform1f(U.uZoom, zoom - 0.01 * Math.sin(time * 0.16) * (1 - fly));
+    gl.uniform1f(U.uPush, mix(1, 0.05, push));
+    gl.uniform2f(U.uShift, -aside * Math.min(0.09, Math.max(0, 0.49 - half)) + px * 0.008 + Math.sin(time * 71) * jolt, -aside * Math.min(0.026, Math.max(0, 0.49 - tall)) - py * 0.006 + Math.sin(time * 57) * jolt);
     gl.uniform2f(U.uSun, sx, sy);
     gl.uniform1f(U.uWater, water);
     gl.uniform1f(U.uTime, time % 1000);
@@ -199,9 +201,9 @@ void main(){
     if (Math.abs(target - now) < 0.0004) now = target;
     moving = Math.abs(target - now) > 0.002;
     px += (tx - px) * 0.04; py += (ty - py) * 0.04;
-    // The moment the halves meet: one flash of light, one jolt, one low note.
-    const locked = now >= LOCK - 0.004;
-    if (met === false && locked) { flash = 1; thud(); }
+    // Crossing the threshold: a breath of light and one low note.
+    const locked = now >= DOOR;
+    if (met === false && locked) { flash = 0.5; thud(); }
     met = locked; flash *= 0.95; if (flash < 0.004) flash = 0;
     born ||= ms / 1000;
     if (draw(now, ms / 1000) && !shown) { shown = true; canvas.style.transition = "opacity 900ms ease"; canvas.style.opacity = "1"; }

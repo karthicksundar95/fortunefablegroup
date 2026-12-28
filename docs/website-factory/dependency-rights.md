@@ -5,7 +5,7 @@
 | Browser system fonts | Typography | User device | No bundled asset |
 | Bodoni Moda (subset, one weight) | Serif fallback off Apple devices | github.com/google/fonts, ofl/bodonimoda | SIL OFL 1.1, licence in `assets/fonts/OFL.txt` |
 | Chapter: Enkanter film | Chapter one | Re-cut from the video on enkanter-ai.vercel.app | Confirm the original licence |
-| Chapter: foundation | Chapter two | Pexels photo 5909876 | Pexels licence; stock, not the foundation's own work, stated on legal.html |
+| Chapter: foundation | Chapter two | Pexels photo 12098786 | Pexels licence; stock, not the foundation's own work, stated on legal.html |
 | Chapter: Open Horizon | Chapter three | Pexels photo 1751133 | Pexels licence |
 | Chapter: OpenClass | Chapter four | Pexels photo 33940741 | Pexels licence; identifiable person, not presented as a student |
 | Chapter: Kota, clay | Chapter six | Pexels photo 3692083 | Pexels licence |

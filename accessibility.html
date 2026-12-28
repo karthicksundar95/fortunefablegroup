@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- data-draft shows sample content. Remove the attribute and every sample disappears. -->
+<html lang="en" data-draft>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08130d" />
+    <meta name="description" content="How this website works for people with different needs, and what is not good enough yet." />
+    <title>Accessibility | Fortune Fable Group</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Accessibility | Fortune Fable Group" />
+    <meta property="og:description" content="How this website works for people with different needs, and what is not good enough yet." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="seam" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header is-solid" data-inner>
+      <a class="brand" href="index.html" aria-label="Fortune Fable Group, home">
+        <span class="brand__gold"></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="company.html">The group</a>
+        <a href="index.html#businesses">Businesses</a>
+        <a href="stories.html">Stories</a>
+        <a href="next.html">What’s next</a>
+        <a href="news.html">News</a>
+        <a href="careers.html">Careers</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <h1 class="display">Accessibility</h1>
+        <p class="lead">This site should work for everyone who wants to read it.</p>
+      </div>
+      <section class="section"><div class="prose">
+        <h2 class="title">What we have done</h2>
+        <p>Every page can be used with a keyboard. The opening film can be skipped, and its words are ordinary text. If your device asks for less motion, the film and the scrolling effects are replaced by still pictures. Sound is off until you turn it on. Pages work on a screen 320 pixels wide and without JavaScript.</p>
+        <h2 class="title">What is not good enough yet</h2>
+        <p>The Tamil line in the foundation’s chapter is faint until you scroll to it. We have tested with automated tools and a keyboard, but not yet with people who use screen readers every day.</p>
+        <h2 class="title">Tell us</h2>
+        <p>If something here does not work for you, please write to us. Say which page and what you were trying to do.</p>
+        <p><a class="go" href="mailto:hello@fortunefable.com?subject=Accessibility">Report a problem</a></p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer on-black">
+      <div class="footer-lockup brand__gold" role="img" aria-label="Fortune Fable Group"></div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="company.html">The group</a></li>
+          <li><a href="commitments.html">Commitments</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="next.html">What’s next</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="press.html">Press</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://enkanter-ai.vercel.app/" target="_blank" rel="noreferrer">Enkanter.ai</a></li>
+          <li><a href="index.html#fable-erp">FableERP</a></li>
+          <li><a href="https://eyalvathukaravel.org/" target="_blank" rel="noreferrer">Eyalvathu Karavel Foundation</a></li>
+          <li><a href="https://openhorizon-seven.vercel.app/" target="_blank" rel="noreferrer">Open Horizon</a></li>
+          <li><a href="https://openclass-pi.vercel.app/" target="_blank" rel="noreferrer">OpenClass</a></li>
+          <li><a href="index.html#afield">Afield</a></li>
+          <li><a href="https://kota-jewels.vercel.app/websites/kota-jewels/v1/" target="_blank" rel="noreferrer">Kota Jewels</a></li>
+        </ul>
+        <ul>
+          <li><a href="mailto:hello@fortunefable.com">hello@fortunefable.com</a></li>
+        </ul>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="legal.html">Legal and credits</a></li>
+        </ul>
+      </div>
+      <div class="footer-end small">
+        <span>© 2026 Fortune Fable Group</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </footer>
+    <p class="draft-note">Draft with samples</p>
+    <script src="script.js"></script>
+  </body>
+</html>

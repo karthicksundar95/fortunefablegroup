@@ -5,8 +5,8 @@
 The site tells a fable. The logo is a place: two stone Fs at first light, an
 elder and a child in the doorway, a seam of light. The rest of the page follows
 the form of a book: seven chapters, the last carrying a line of Tamil wisdom, a moral, and an
-unwritten next chapter. Black, ivory and paper; colour belongs only to the
-businesses, and arrives as each story is read.
+unwritten next chapter. It opens at night and ends by day. Green-black and ivory,
+with gold for one thing at a time; each business picture then returns to its own colours.
 
 ## Audience and emotional objective
 
@@ -29,20 +29,22 @@ Labels are in sentence case, not capitals.
 
 ## Color
 
-- Black `#11110f`
-- White `#f4f2ec`
-- Paper `#e8e4db`
-- Muted `#a6a197`
+- Green-black `#08130d`, ivory `#f3eee2`, white `#f7f3ea`, muted `#a9b0a2`
+- Gold `#dda94f` and the metal gradient `--metal`: one thing per scene, on dark only
+- Leaf `#1f5238`: the accent on ivory, where gold is hard to read
+- The foundation's photograph is never recoloured
 
 ## Motion
 
 One idea carries all motion: light through a seam.
 
-- Prologue (`prologue.js`): a photoreal film of the logo, scrolled frame by frame
-  (`assets/film/wide`, 214 frames, 4.7 MB; two key pictures in `assets/film/tall`
-  for phones). One WebGL shader blends frames and keeps rays, water and mist alive.
+- Prologue (`prologue.js`): the stone mark lit like a doorway, scrolled frame by frame
+  (`assets/film/wide`, 119 frames, 2.3 MB; one picture in `assets/film/tall` for phones).
+  One WebGL shader blends frames and keeps rays, water and mist alive.
+- Gold mark (`gold.js`): scroll locks the two halves; a slider moves the light. 60 pictures, loaded on approach.
+- Page changes: a seam of gold light crosses the screen.
   The elder and child stand for the fable: a story handed from old to young.
-  Scroll closes the halves and carries the visitor through the seam into the page.
+  Scroll carries the visitor through the seam into the page.
 - Chapters open from a horizontal seam, then turn from grey to full colour.
 - Avvaiyar's line is lit word by word.
 - Reduced motion, data saver, no WebGL and no script all show a still of the same scene and
